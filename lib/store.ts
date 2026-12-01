@@ -22,21 +22,34 @@ let knownAccess: Access | null =
     ? process.env.BLOB_ACCESS
     : null;
 
-/** A store is created as private or public; try the remembered kind first. */
+/**
+ * A store is created as private or public; try the remembered kind first.
+ * A null result means "nothing found", which the wrong kind also reports, so it never settles the kind.
+ */
 async function withAccess<T>(run: (access: Access) => Promise<T>): Promise<T> {
-  const order: Access[] = knownAccess === "public" ? ["public", "private"] : ["private", "public"];
+  const order: Access[] = knownAccess ? [knownAccess] : ["private", "public"];
   let firstError: unknown;
+  let failed = false;
+  let empty: T | undefined;
+  let gotEmpty = false;
   for (const access of order) {
     try {
       const result = await run(access);
+      if (result === null) {
+        empty = result;
+        gotEmpty = true;
+        continue;
+      }
       knownAccess = access;
       return result;
     } catch (e) {
       firstError ??= e;
-      if (knownAccess) break;
+      failed = true;
     }
   }
-  throw firstError;
+  if (gotEmpty) return empty as T;
+  if (failed) throw firstError;
+  throw new Error("no store access");
 }
 
 async function streamToBuffer(stream: ReadableStream<Uint8Array>) {
@@ -77,12 +90,13 @@ type Loaded = { site: Site; etag: string | null };
 
 async function load(): Promise<Loaded> {
   if (hasBlob()) {
-    return withAccess(async (access) => {
+    const found = await withAccess<Loaded | null>(async (access) => {
       const res = await get(DATA_PATH, { access, useCache: false });
-      if (!res || res.statusCode !== 200) return { site: structuredClone(DEFAULT_SITE), etag: null };
+      if (!res || res.statusCode !== 200) return null;
       const text = (await streamToBuffer(res.stream)).toString("utf8");
       return { site: normalize(JSON.parse(text)), etag: res.blob.etag };
     });
+    return found ?? { site: structuredClone(DEFAULT_SITE), etag: null };
   }
   if (!onVercel()) {
     try {
