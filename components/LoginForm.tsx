@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function LoginForm() {
+export default function LoginForm({ ready }: { ready: boolean }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,6 +36,11 @@ export default function LoginForm() {
   return (
     <section className="page narrow">
       <h1 className="title">관리자 로그인</h1>
+      {!ready && (
+        <p className="error" role="alert">
+          저장소가 아직 연결되지 않아 로그인할 수 없습니다.
+        </p>
+      )}
       <form className="card form" onSubmit={submit}>
         <label>
           <span>아이디</span>
