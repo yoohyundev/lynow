@@ -1,0 +1,9 @@
+<resources>
+    <!-- Black, white and grey only. The window shows the logo on black until the first page is ready. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:colorAccent">#000000</item>
+    </style>
+</resources>

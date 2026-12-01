@@ -16,3 +16,7 @@ body {
   width: 400px;
   height: 640px;
 }
+
+/* GETLYNOW: black, white and grey only, and no logo at the bottom. */
+#app { filter: grayscale(1) contrast(1.25) brightness(0.92); }
+img[alt="toss"] { display: none !important; }
