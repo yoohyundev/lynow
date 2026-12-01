@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Field from "@/components/Field";
 import Header from "@/components/Header";
@@ -11,9 +11,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: design.headline, template: `%s — ${design.siteName}` },
     description: design.headline,
+    applicationName: "GETLYNOW",
+    appleWebApp: { capable: true, title: "GETLYNOW", statusBarStyle: "black-translucent" },
     openGraph: { title: design.headline, description: design.headline, type: "website" },
   };
 }
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 
 /* Applies the visitor's own black/white choice before the first paint. */
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;

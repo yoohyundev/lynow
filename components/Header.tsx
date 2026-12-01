@@ -3,6 +3,22 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CATEGORIES } from "@/lib/site";
+import Logo from "./Logo";
+
+/* Tab icons, shown when the menu becomes the bottom tab bar on phones. */
+const TAB_ICONS: Record<string, React.ReactNode> = {
+  home: <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.500h-5V20H5a1 1 0 0 1-1-1z" />,
+  works: (
+    <>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+    </>
+  ),
+  prompt: <path d="M5 7l5 5-5 5M12.5 17.500H19" />,
+  feedback: <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6l-4.500 3.500V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />,
+};
 
 const NAV = [{ key: "home", label: "Home", href: "/" }, ...CATEGORIES];
 
@@ -36,8 +52,8 @@ export default function Header({ siteName, admin }: { siteName: string; admin: b
   return (
     <header>
       <Link className="mark" href="/" aria-label={`${siteName} 홈`}>
-        <i />
-        {siteName}
+        <Logo />
+        <span>{siteName}</span>
       </Link>
 
       <nav aria-label="주요 메뉴">
@@ -45,6 +61,9 @@ export default function Header({ siteName, admin }: { siteName: string; admin: b
           const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
           return (
             <Link key={n.key} href={n.href} aria-current={active ? "page" : undefined}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {TAB_ICONS[n.key]}
+              </svg>
               {n.label}
             </Link>
           );

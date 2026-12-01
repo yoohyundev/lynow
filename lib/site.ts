@@ -48,10 +48,10 @@ export const DEFAULT_SITE: Site = {
   posts: [],
   sns: { youtube: "", x: "", instagram: "", threads: "", naverblog: "" },
   design: {
-    siteName: "lynow",
+    siteName: "GETLYNOW",
     eyebrow: "Your own AI",
     headline: "나만의 AI에 오신 걸 환영합니다",
-    footer: "© 2026 lynow",
+    footer: "© 2026 GETLYNOW",
     theme: "light",
     background: "dots",
     font: "sans",

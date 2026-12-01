@@ -1,4 +1,5 @@
 import { SNS, type Site, type SnsKey } from "@/lib/site";
+import InstallApp from "./InstallApp";
 
 const ICONS: Record<SnsKey, React.ReactNode> = {
   youtube: (
@@ -54,6 +55,7 @@ export default function Footer({ sns, text }: { sns: Site["sns"]; text: string }
           );
         })}
       </ul>
+      <InstallApp />
       {text && <p className="copy">{text}</p>}
     </footer>
   );
