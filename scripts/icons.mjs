@@ -1,15 +1,17 @@
-// Builds every logo file from one mark: white ring and yellow point on brand blue.
+// Builds every logo file from one mark: plump white ring and yellow point on a soft blue gradient.
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";
 
 const BLUE = "#4c5ce6";
 const SUN = "#fdd72b";
+const GRAD = `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8af8"/><stop offset="1" stop-color="#4050dc"/></linearGradient></defs>`;
 const ARC = "M352.4 141.1A150 150 0 1 0 406 256";
 const svg = ({ bg, ring, dot = SUN, scale = 0.74, radius = 0 }) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">` +
-  (bg ? `<rect width="512" height="512" rx="${radius}" fill="${bg}"/>` : "") +
+  (bg === BLUE ? GRAD : "") +
+  (bg ? `<rect width="512" height="512" rx="${radius}" fill="${bg === BLUE ? "url(#g)" : bg}"/>` : "") +
   `<g transform="translate(256 256) scale(${scale}) translate(-256 -256)">` +
-  `<path d="${ARC}" fill="none" stroke="${ring}" stroke-width="50" stroke-linecap="round"/><circle cx="256" cy="256" r="56" fill="${dot}"/></g></svg>`;
+  `<path d="${ARC}" fill="none" stroke="${ring}" stroke-width="64" stroke-linecap="round"/><circle cx="256" cy="256" r="60" fill="${dot}"/></g></svg>`;
 
 const blue = svg({ bg: BLUE, ring: "#fff" });
 const white = svg({ bg: "#fff", ring: BLUE });

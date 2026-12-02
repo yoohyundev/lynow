@@ -314,6 +314,7 @@ main { display: flex; flex-direction: column; min-width: 0; }
   transition: translate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.25s ease, box-shadow 0.25s ease;
 }
 .entry:hover { translate: 0 -6px; background: var(--bg); box-shadow: 0 0 0 2px var(--brand), var(--shadow); }
+.entry-pic { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 16px; border-radius: 20px; background: var(--bg); }
 .entry-top, .entry-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .entry-top > :last-child { padding: 4px 11px; border-radius: 999px; background: var(--bg); }
 .entry:hover .entry-top > :last-child { background: var(--card); }
@@ -336,7 +337,7 @@ main { display: flex; flex-direction: column; min-width: 0; }
 .meta dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .read-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .post-admin { margin-left: auto; display: flex; gap: 6px; }
-.read-image { display: block; width: 100%; margin-top: clamp(28px, 5vh, 48px); border-radius: 36px; box-shadow: var(--shadow); }
+.read-image { display: block; width: auto; height: auto; max-width: min(100%, 560px); max-height: 420px; margin-top: clamp(28px, 5vh, 48px); border-radius: 28px; box-shadow: var(--shadow); }
 .post-body { white-space: pre-wrap; overflow-wrap: anywhere; }
 .read .post-body { margin-top: clamp(28px, 5vh, 48px); font-size: 17px; line-height: 1.8; }
 .read .post-body.mono {
@@ -546,7 +547,8 @@ footer .btn.small:hover { background: var(--brand); }
   .entry-foot { padding-top: 14px; }
   .read-title { font-size: clamp(32px, 9.6vw, 44px); line-height: 1.14; }
   .meta { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; padding: 16px 20px; border-radius: 26px; }
-  .read-image { border-radius: 28px; margin-top: 22px; }
+  .read-image { max-height: 300px; border-radius: 22px; margin-top: 22px; }
+  .entry-pic { border-radius: 18px; margin-bottom: 14px; }
   .read .post-body { font-size: 16px; }
   .read .post-body.mono { border-radius: 24px; padding: 20px; }
   .prose.solo { margin-top: 26px; }

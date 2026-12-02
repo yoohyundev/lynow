@@ -1,5 +1,5 @@
 /* Pages always come from the network; this only shows a small notice when offline. */
-const CACHE = "getlynow-offline-v2";
+const CACHE = "getlynow-offline-v3";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add("/offline.html")).then(() => self.skipWaiting()));
 });

@@ -95,7 +95,8 @@ async function load(): Promise<Loaded> {
       const res = await get(DATA_PATH, { access, useCache: false });
       if (!res || res.statusCode !== 200) return null;
       const text = (await streamToBuffer(res.stream)).toString("utf8");
-      return { site: normalize(JSON.parse(text)), etag: res.blob.etag };
+      // A compressed read reports a weak tag (W/"…"); saving only accepts the plain one.
+      return { site: normalize(JSON.parse(text)), etag: res.blob.etag?.replace(/^W\//, "") ?? null };
     });
     return found ?? { site: structuredClone(DEFAULT_SITE), etag: null };
   }

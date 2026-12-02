@@ -45,8 +45,8 @@ android {
         applicationId "com.getlynow.app"
         minSdk 26
         targetSdk 34
-        versionCode 2
-        versionName "1.1.0"
+        versionCode 3
+        versionName "1.2.0"
     }
     signingConfigs {
         release {
@@ -115,8 +115,8 @@ w(res + "values/styles.xml", `
 const mark = (size, scale) => `
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="${size}dp" android:height="${size}dp" android:viewportWidth="512" android:viewportHeight="512">
     <group android:pivotX="256" android:pivotY="256" android:scaleX="${scale}" android:scaleY="${scale}">
-        <path android:pathData="M352.4,141.1A150,150 0,1 0,406 256" android:strokeColor="#FFFFFF" android:strokeWidth="50" android:strokeLineCap="round" android:fillColor="#4C5CE600" />
-        <path android:pathData="M256,256m-56,0a56,56 0,1 0,112 0a56,56 0,1 0,-112 0" android:fillColor="#FDD72B" />
+        <path android:pathData="M352.4,141.1A150,150 0,1 0,406 256" android:strokeColor="#FFFFFF" android:strokeWidth="64" android:strokeLineCap="round" android:fillColor="#4C5CE600" />
+        <path android:pathData="M256,256m-60,0a60,60 0,1 0,120 0a60,60 0,1 0,-120 0" android:fillColor="#FDD72B" />
     </group>
 </vector>
 `;
@@ -129,7 +129,7 @@ w(res + "drawable/splash.xml", `
 </layer-list>
 `);
 w(res + "drawable/ic_bg.xml", `
-<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#4C5CE6" /></shape>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:angle="315" android:startColor="#7C8AF8" android:endColor="#4050DC" /></shape>
 `);
 w(res + "mipmap-anydpi-v26/ic_launcher.xml", `
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -151,7 +151,7 @@ w("app/src/main/assets/offline.html", `
   button { height: 52px; padding: 0 28px; border-radius: 999px; border: 0; background: #fdd72b; color: #1c2260; font-size: 16px; font-weight: 700; }
 </style>
 <main>
-  <svg viewBox="84 84 344 344"><path d="M352.4 141.1A150 150 0 1 0 406 256" fill="none" stroke="#fff" stroke-width="50" stroke-linecap="round"/><circle cx="256" cy="256" r="56" fill="#fdd72b"/></svg>
+  <svg viewBox="84 84 344 344"><path d="M352.4 141.1A150 150 0 1 0 406 256" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round"/><circle cx="256" cy="256" r="60" fill="#fdd72b"/></svg>
   <p>인터넷에 연결되어 있지 않아요.</p>
   <button onclick="location.replace('https://www.getlynow.com/')">다시 시도</button>
 </main>

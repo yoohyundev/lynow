@@ -35,6 +35,10 @@ export function Entry({ post, no }: { post: Post; no: string }) {
   const text = post.summary || post.body.slice(0, 160);
   return (
     <Link className="entry ru" href={`/${post.category}/${post.id}`}>
+      {post.image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="entry-pic" src={post.image} alt="" loading="lazy" />
+      )}
       <span className="entry-top">
         <span>{no}</span>
         <span>{filedUnder(post)}</span>
