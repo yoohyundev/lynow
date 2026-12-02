@@ -13,7 +13,7 @@ execFileSync(
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   [
     "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-    "--allow-file-access-from-files",
+    "--allow-file-access-from-files", "--force-prefers-reduced-motion",
     "--user-data-dir=" + path.join(os.tmpdir(), "chshot"), `--window-size=${Math.max(+w, 520)},${h}`,
     "--virtual-time-budget=8000", "--screenshot=" + tmp, page,
   ],

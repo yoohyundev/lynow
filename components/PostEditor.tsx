@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Category } from "@/lib/site";
+import type { CategoryInfo } from "@/lib/site";
 
-export type Draft = { id?: string; title: string; body: string; image: string; link: string };
-export const EMPTY_DRAFT: Draft = { title: "", body: "", image: "", link: "" };
+export type Draft = { id?: string; title: string; body: string; group: string; summary: string; platform: string; status: string; image: string; link: string };
+export const EMPTY_DRAFT: Draft = { title: "", body: "", group: "", summary: "", platform: "", status: "", image: "", link: "" };
 
 export async function call(url: string, init: RequestInit) {
   try {
@@ -24,7 +24,9 @@ const json = (method: string, body: unknown): RequestInit => ({
 });
 
 /** The write/edit window. Render it only while it should be open. */
-export default function PostEditor({ category, label, initial, onClose }: { category: Category; label: string; initial: Draft; onClose: () => void }) {
+export default function PostEditor({ category, initial, onClose }: { category: CategoryInfo; initial: Draft; onClose: () => void }) {
+  const label = category.label;
+  const works = category.key === "works";
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState<Draft>(initial);
@@ -43,7 +45,7 @@ export default function PostEditor({ category, label, initial, onClose }: { cate
     const { id, ...fields } = draft;
     const res = id
       ? await call(`/api/posts/${id}`, json("PUT", fields))
-      : await call("/api/posts", json("POST", { ...fields, category }));
+      : await call("/api/posts", json("POST", { ...fields, category: category.key }));
     setBusy(false);
     if (!res.ok) return setError(res.message);
     onClose();
@@ -71,9 +73,37 @@ export default function PostEditor({ category, label, initial, onClose }: { cate
           <input value={draft.title} maxLength={120} required autoFocus onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
         </label>
         <label>
+          <span>분류</span>
+          <select value={draft.group} onChange={(e) => setDraft({ ...draft, group: e.target.value })}>
+            <option value="">분류 없음</option>
+            {category.groups.map((g) => (
+              <option key={g.key} value={g.key}>
+                {g.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>한 줄 소개 (선택)</span>
+          <input value={draft.summary} maxLength={200} onChange={(e) => setDraft({ ...draft, summary: e.target.value })} />
+        </label>
+        {works && (
+          <div className="pair">
+            <label>
+              <span>플랫폼 (선택)</span>
+              <input value={draft.platform} maxLength={40} placeholder="Web, Android…" onChange={(e) => setDraft({ ...draft, platform: e.target.value })} />
+            </label>
+            <label>
+              <span>상태 (선택)</span>
+              <input value={draft.status} maxLength={40} placeholder="운영 중, 제작 중…" onChange={(e) => setDraft({ ...draft, status: e.target.value })} />
+            </label>
+          </div>
+        )}
+        <label>
           <span>내용</span>
           <textarea value={draft.body} rows={9} maxLength={20000} onChange={(e) => setDraft({ ...draft, body: e.target.value })} />
         </label>
+        {category.key !== "prompt" && <p className="help">“## 제목” 줄은 번호가 붙은 구획이 되고, “- ”로 시작하는 줄은 번호 목록이 됩니다.</p>}
         <label>
           <span>이미지 (4MB 이하)</span>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" disabled={busy} onChange={(e) => upload(e.target.files?.[0])} />

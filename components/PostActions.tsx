@@ -47,9 +47,8 @@ export default function PostActions({ category, post }: { category: CategoryInfo
       </button>
       {editing && (
         <PostEditor
-          category={category.key}
-          label={category.label}
-          initial={{ id: post.id, title: post.title, body: post.body, image: post.image, link: post.link }}
+          category={category}
+          initial={{ id: post.id, title: post.title, body: post.body, group: post.group, summary: post.summary, platform: post.platform, status: post.status, image: post.image, link: post.link }}
           onClose={() => setEditing(false)}
         />
       )}

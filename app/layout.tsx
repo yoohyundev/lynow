@@ -58,10 +58,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         <Field mode={design.background} />
-        <div className="shell">
+        <div className="prog" aria-hidden="true" />
+        <div className="shell" id="top">
           <Header siteName={design.siteName} admin={admin} />
           <main>{children}</main>
-          <Footer sns={site.sns} text={design.footer} />
+          <Footer sns={site.sns} text={design.footer} siteName={design.siteName} />
         </div>
       </body>
     </html>

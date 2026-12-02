@@ -1,30 +1,29 @@
 import { notFound } from "next/navigation";
 import Board from "@/components/Board";
-import Contact from "@/components/Contact";
 import { isAdmin } from "@/lib/auth";
-import { findCategory } from "@/lib/site";
+import { findCategory, groupLabel } from "@/lib/site";
 import { getSite } from "@/lib/store";
 
-type Props = { params: Promise<{ category: string }> };
+type Props = { params: Promise<{ category: string }>; searchParams: Promise<{ group?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props) {
   const category = findCategory((await params).category);
-  return category ? { title: category.label } : {};
+  return category ? { title: category.label, description: category.lead } : {};
 }
 
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const category = findCategory((await params).category);
   if (!category) notFound();
-  const [site, admin] = await Promise.all([getSite(), isAdmin()]);
+  const [site, admin, query] = await Promise.all([getSite(), isAdmin(), searchParams]);
+  const group = typeof query.group === "string" && groupLabel(category.key, query.group) ? query.group : "";
   return (
-    <>
-      <Board
-        category={category}
-        posts={site.posts.filter((p) => p.category === category.key)}
-        admin={admin}
-        siteName={site.design.siteName}
-      />
-      {category.key === "feedback" && <Contact sns={site.sns} />}
-    </>
+    <Board
+      key={group}
+      category={category}
+      posts={site.posts.filter((p) => p.category === category.key)}
+      admin={admin}
+      siteName={site.design.siteName}
+      initialGroup={group}
+    />
   );
 }
