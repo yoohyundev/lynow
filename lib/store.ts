@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { promises as fs } from "fs";
 import path from "path";
 import { get, put } from "@vercel/blob";
@@ -109,14 +110,15 @@ async function load(): Promise<Loaded> {
   return { site: structuredClone(DEFAULT_SITE), etag: null };
 }
 
-export async function getSite(): Promise<Site> {
+/** Read once per page view, however many parts of the page ask for it. */
+export const getSite = cache(async (): Promise<Site> => {
   try {
     return (await load()).site;
   } catch (e) {
     console.error("site data could not be read", e);
     return structuredClone(DEFAULT_SITE);
   }
-}
+});
 
 /** Reads the latest data, applies the change and saves; retries if someone else saved in between. */
 export async function updateSite(change: (site: Site) => void): Promise<Site> {

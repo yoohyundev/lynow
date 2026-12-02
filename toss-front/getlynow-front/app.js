@@ -6,6 +6,7 @@ var CATEGORIES = [
   { key: "works", title: "Works", subtitle: "작업물" },
   { key: "prompt", title: "Prompt", subtitle: "프롬프트" },
   { key: "feedback", title: "Feedback", subtitle: "피드백" },
+  { key: "guide", title: "Guide", subtitle: "가이드" },
 ];
 var data = { headline: "나만의 AI에 오신 걸 환영합니다", posts: [] };
 

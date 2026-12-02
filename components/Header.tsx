@@ -18,6 +18,7 @@ const TAB_ICONS: Record<string, React.ReactNode> = {
   ),
   prompt: <path d="M5 7l5 5-5 5M12.5 17.500H19" />,
   feedback: <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6l-4.500 3.500V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />,
+  guide: <path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10" />,
 };
 
 const NAV = [{ key: "home", label: "Home", href: "/" }, ...CATEGORIES];

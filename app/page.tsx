@@ -29,6 +29,9 @@ export default async function Home() {
           <Link className="big" href="/feedback">
             Feedback
           </Link>
+          <Link className="big" href="/guide">
+            Guide
+          </Link>
         </div>
       </div>
     </section>

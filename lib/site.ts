@@ -1,8 +1,32 @@
 export const CATEGORIES = [
-  { key: "works", label: "Works", href: "/works" },
-  { key: "prompt", label: "Prompt", href: "/prompt" },
-  { key: "feedback", label: "Feedback", href: "/feedback" },
+  { key: "works", label: "Works", href: "/works", kicker: "Selected works", lead: "직접 만든 작업물을 모아 둡니다." },
+  { key: "prompt", label: "Prompt", href: "/prompt", kicker: "Prompt library", lead: "바로 복사해 쓸 수 있는 프롬프트를 모았습니다." },
+  { key: "feedback", label: "Feedback", href: "/feedback", kicker: "Feedback log", lead: "받은 의견과 그에 대한 답을 기록합니다." },
+  { key: "guide", label: "Guide", href: "/guide", kicker: "How to use", lead: "처음 시작하는 분을 위한 사용 안내입니다." },
 ] as const;
+
+export type CategoryInfo = (typeof CATEGORIES)[number];
+
+export const findCategory = (key: string) => CATEGORIES.find((c) => c.key === key);
+
+/** 2026.12.02, in Korea time. */
+export function formatDate(iso: string) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+  const get = (t: string) => p.find((x) => x.type === t)?.value ?? "";
+  return `${get("year")}.${get("month")}.${get("day")}`;
+}
+
+/** @getlynow, taken from the end of a social address. */
+export function handleOf(url: string) {
+  try {
+    const last = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).pop() ?? "");
+    return last ? (last.startsWith("@") ? last : "@" + last) : new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
 
 export type Category = (typeof CATEGORIES)[number]["key"];
 
