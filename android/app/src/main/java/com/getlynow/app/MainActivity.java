@@ -23,6 +23,7 @@ import android.widget.ImageView;
 public class MainActivity extends Activity {
     private static final String HOME = "https://www.getlynow.com/";
     private static final int PICK_FILE = 1;
+    private static final int BLUE = 0xFF4C5CE6;
 
     private WebView web;
     private View cover;
@@ -33,14 +34,14 @@ public class MainActivity extends Activity {
         super.onCreate(state);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.BLACK);
+        web.setBackgroundColor(BLUE);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         // The logo covers the page until the first one has drawn.
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_mark_large);
         logo.setScaleType(ImageView.ScaleType.CENTER);
-        logo.setBackgroundColor(Color.BLACK);
+        logo.setBackgroundColor(BLUE);
         cover = logo;
 
         FrameLayout root = new FrameLayout(this);
@@ -126,11 +127,11 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** White bars with dark icons on the site's pages, black on the offline screen. */
+    /** White bars with dark icons on the site's pages, blue on the offline screen. */
     private void tint(String url) {
         boolean light = url != null && url.startsWith("https://");
-        getWindow().setStatusBarColor(light ? Color.WHITE : Color.BLACK);
-        getWindow().setNavigationBarColor(light ? Color.WHITE : Color.BLACK);
+        getWindow().setStatusBarColor(light ? Color.WHITE : BLUE);
+        getWindow().setNavigationBarColor(light ? Color.WHITE : BLUE);
         int flags = light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0;
         getWindow().getDecorView().setSystemUiVisibility(flags);
     }

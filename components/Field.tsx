@@ -21,7 +21,7 @@ export default function Field({ mode }: { mode: "dots" | "grid" | "none" }) {
     let dots: { x: number; y: number }[] = [];
     const p = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: false };
     const waves: { x: number; y: number; t: number }[] = [];
-    const ink = () => (root.dataset.theme === "dark" ? "255,255,255" : "10,10,10");
+    const ink = () => (root.dataset.theme === "dark" ? "160,172,255" : "76,92,230");
 
     function draw(now: number) {
       const fg = ink();

@@ -72,7 +72,7 @@ export default function Header({ siteName, admin }: { siteName: string; admin: b
       </nav>
 
       <div className="tools">
-        <button className="pill icon" type="button" onClick={invert} aria-label="흑백 반전" title="흑백 반전" />
+        <button className="pill icon" type="button" onClick={invert} aria-label="밝게/어둡게" title="밝게/어둡게" />
         {admin ? (
           <>
             <Link className="pill" href="/admin" aria-current={pathname === "/admin" ? "page" : undefined}>

@@ -1,4 +1,4 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><color android:color="#000000" /></item>
+    <item><color android:color="#4C5CE6" /></item>
     <item android:drawable="@drawable/ic_mark_large" android:gravity="center" android:width="96dp" android:height="96dp" />
 </layer-list>
